@@ -1,7 +1,7 @@
 use core::fmt;
 
 use rusqlite::{
-    types::{FromSql, FromSqlError, FromSqlResult, ToSqlOutput, ValueRef},
+    types::{Assign, FromSql, FromSqlError, FromSqlResult, ValueRef},
     ToSql,
 };
 
@@ -102,8 +102,8 @@ impl FromSql for ShortUrlName {
 }
 
 impl ToSql for ShortUrlName {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(ToSqlOutput::from(self.0.as_str()))
+    fn to_sql(&self, a: Assign<'_>) -> rusqlite::Result<()> {
+        a.assign_transient_text(&self.0)
     }
 }
 
@@ -163,8 +163,8 @@ impl FromSql for Url {
 }
 
 impl ToSql for Url {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(ToSqlOutput::from(self.0.as_str()))
+    fn to_sql(&self, a: Assign<'_>) -> rusqlite::Result<()> {
+        a.assign_transient_text(&self.0)
     }
 }
 
@@ -199,8 +199,8 @@ impl FromSql for UnixTimestamp {
 }
 
 impl ToSql for UnixTimestamp {
-    fn to_sql(&self) -> rusqlite::Result<ToSqlOutput<'_>> {
-        Ok(ToSqlOutput::from(self.0.to_string()))
+    fn to_sql(&self, a: Assign<'_>) -> rusqlite::Result<()> {
+        a.assign_transient_text(self.0.to_string())
     }
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
